@@ -186,7 +186,7 @@
     const adSpend = clampNum(spendNum.value, 500, 100000, 5000);
     const acv = clampNum(acvNum.value, 100, 100000, 2500);
     const liftPct = clampNum(liftNum.value, 0.2, 10, 1.5);
-    const pkgPrice = Number(simPackage ? simPackage.value : 649) || 649;
+    const pkgPrice = Number(simPackage ? simPackage.value : 850) || 850;
     const cpc = Number(simCpc ? simCpc.value : 5) || 5;
 
     const sim = computeLiftSimulation(adSpend, acv, liftPct, pkgPrice, cpc);
@@ -620,7 +620,7 @@
 
   document.querySelectorAll('[data-select-package]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const pkg = btn.getAttribute('data-select-package') || 'Growth Funnel System ($649 USD)';
+      const pkg = btn.getAttribute('data-select-package') || 'Growth Funnel System ($850 USD)';
       if (pkgHiddenInput) pkgHiddenInput.value = pkg;
       if (selectedPkgBadge) selectedPkgBadge.textContent = pkg.replace(' USD', '');
       const kickoffSection = document.getElementById('kickoff');
@@ -691,7 +691,7 @@
       if (!valid) return;
 
       const ticketId = `ZL-${Math.floor(1000 + Math.random() * 8999)}`;
-      const pkg = pkgHiddenInput ? pkgHiddenInput.value : 'Growth Funnel System ($649 USD)';
+      const pkg = pkgHiddenInput ? pkgHiddenInput.value : 'Growth Funnel System ($850 USD)';
       document.getElementById('success-ref').textContent = `SPRINT TICKET // ${ticketId}`;
       document.getElementById('success-summary').textContent =
         `Thank you, ${name}. Your ${market} teardown request for ${pkg} is queued—check ${email} within 4 business hours.`;
