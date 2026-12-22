@@ -49,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 108px;
+  scroll-padding-top: 132px;
 }
 
 body {
@@ -210,11 +210,44 @@ select {
 }
 
 /* ==========================================================================
+   Top Q1 Urgency Announcement Bar
+   ========================================================================== */
+.urgency-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  min-height: 38px;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(90deg, rgba(7, 19, 46, 0.96) 0%, rgba(37, 99, 235, 0.92) 50%, rgba(7, 19, 46, 0.96) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #f8fafc;
+  text-decoration: none;
+  transition: filter var(--transition-fast), border-color var(--transition-fast);
+}
+
+.urgency-bar:hover {
+  filter: brightness(1.12);
+  border-bottom-color: rgba(125, 211, 252, 0.65);
+}
+
+/* ==========================================================================
    Floating Pill Frosted Glass Navbar
    ========================================================================== */
 .floating-nav-wrap {
   position: fixed;
-  top: 16px;
+  top: 50px;
   left: 0;
   right: 0;
   z-index: 50;
@@ -555,7 +588,7 @@ select {
    1. Apple-Style Luminous Hero & 3D Showcase Stage
    ========================================================================== */
 .hero-section {
-  padding: 138px 0 88px;
+  padding: 172px 0 88px;
 }
 
 .hero-inner {
@@ -1382,6 +1415,12 @@ button.stage-card:hover {
   gap: 22px;
 }
 
+.sprint-bento-grid--2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 980px;
+  margin: 0 auto;
+}
+
 .sprint-glass-card {
   padding: 30px;
   display: flex;
@@ -1935,8 +1974,8 @@ button.stage-card:hover {
    6. Bottom Project Kickoff Stage (Deep Midnight Blue)
    ========================================================================== */
 .kickoff-section {
-  scroll-margin-top: 108px;
-  padding: 112px 0 28px;
+  scroll-margin-top: 132px;
+  padding: 132px 0 28px;
 }
 
 .kickoff-bento {
@@ -2275,6 +2314,13 @@ button.stage-card:hover {
   margin: 0;
   font-size: 12.5px;
   color: #94a3b8;
+}
+
+.modal-footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .modal-actions {
@@ -2629,7 +2675,16 @@ button.stage-card:hover {
 
 @media (max-width: 680px) {
   .hero-section {
-    padding: 118px 0 68px;
+    padding: 152px 0 68px;
+  }
+
+  .urgency-bar {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .floating-nav-wrap {
+    top: 56px;
   }
 
   .showcase-section,

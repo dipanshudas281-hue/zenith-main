@@ -255,6 +255,7 @@
   const demoModalMarket = document.getElementById('demo-modal-market');
   const demoModalTitle = document.getElementById('demo-modal-title');
   const demoUrlPill = document.getElementById('demo-url-pill');
+  const demoOpenLiveLink = document.getElementById('demo-open-live-link');
   const demoRenderArea = document.getElementById('demo-render-area');
   const demoFooterNote = document.getElementById('demo-footer-note');
   const demoBrowserWindow = document.getElementById('demo-browser-window');
@@ -265,11 +266,64 @@
   let activeDemoMarketOption = 'US • USD';
 
   const DEMOS = {
+    dental: {
+      marketTag: '🌐 GLOBAL • AI PRODUCT',
+      marketOption: 'Multi-Market Global',
+      title: 'SmileCare AI — 24/7 Dental AI Receptionist',
+      subdomain: 'dental.zenithlocalmedia.com',
+      url: 'https://dental.zenithlocalmedia.com',
+      footerNote: '24/7 AI dental clinic receptionist synced live with services, pricing, and insurance knowledge base.',
+      theme: 'demo-theme-light',
+      accentColor: '#0F766E',
+      kicker: 'DENTAL STUDIO EDITION · 24/7 LIVE AI AGENT',
+      heroHeading: 'Never Miss Another New-Patient Call or After-Hours Booking.',
+      heroDesc:
+        'Answers treatment pricing, insurance eligibility, and office-hour questions instantly—and books qualified visits straight into your calendar.',
+      badges: ['24/7 LIVE CHAT', 'SYNCED KNOWLEDGE BASE', 'AUTO LEAD BOOKING'],
+      renderCalculator(container) {
+        container.innerHTML = `
+          <h4>Missed-Call Recovery &amp; AI Booking ROI (USD $)</h4>
+          <div class="demo-input-row">
+            <label for="den-calls">Missed Calls / Inquiries Per Week <span id="den-calls-val">18</span></label>
+            <input type="range" id="den-calls" min="5" max="60" step="1" value="18" />
+          </div>
+          <div class="demo-input-row">
+            <label for="den-value">Avg. New Patient Value</label>
+            <select id="den-value">
+              <option value="850">General Dentistry ($850 LTV)</option>
+              <option value="1800" selected>Cosmetic / Whitening ($1,800 LTV)</option>
+              <option value="4200">Implants / Aligners ($4,200 LTV)</option>
+            </select>
+          </div>
+          <div class="demo-result-box">
+            <span class="demo-result-label">RECOVERED MONTHLY PATIENT REVENUE (35% BOOKED)</span>
+            <div class="demo-result-val" id="den-rev">+$45,360 / mo</div>
+            <p class="demo-result-sub" id="den-sub">Est. 25.2 additional patients booked monthly from after-hours &amp; missed inquiries.</p>
+          </div>
+        `;
+        const callsInput = container.querySelector('#den-calls');
+        const valSelect = container.querySelector('#den-value');
+        const update = () => {
+          const weeklyCalls = Number(callsInput.value);
+          const ltv = Number(valSelect.value);
+          container.querySelector('#den-calls-val').textContent = String(weeklyCalls);
+          const monthlyPatients = weeklyCalls * 4 * 0.35;
+          const monthlyRev = Math.round(monthlyPatients * ltv);
+          container.querySelector('#den-rev').textContent = `+$${monthlyRev.toLocaleString('en-US')} / mo`;
+          container.querySelector('#den-sub').textContent =
+            `Est. ${monthlyPatients.toFixed(1)} additional patients booked monthly from after-hours & missed inquiries.`;
+        };
+        callsInput.addEventListener('input', update);
+        valSelect.addEventListener('change', update);
+        update();
+      },
+    },
     solaris: {
       marketTag: '🇺🇸 MIAMI, US • USD $',
       marketOption: 'US • USD',
       title: 'SOLARIS — Luxury Athletic & Recovery Club',
-      url: 'https://solarisclub.miami/founder-pass',
+      subdomain: 'miami.zenithlocalmedia.com',
+      url: 'https://miami.zenithlocalmedia.com',
       footerNote: 'Executive wellness positioning + interactive membership & recovery ROI calculator.',
       theme: 'demo-theme-dark',
       accentColor: '#38BDF8',
@@ -319,7 +373,8 @@
       marketTag: '🇮🇪 DUBLIN, EU • EUR €',
       marketOption: 'Europe • EUR',
       title: 'LIFFEY SYSTEMS — Enterprise AI & Cloud Governance',
-      url: 'https://liffeysystems.ie/eu-ai-governance',
+      subdomain: 'dublin.zenithlocalmedia.com',
+      url: 'https://dublin.zenithlocalmedia.com',
       footerNote: 'EU regulatory compliance architecture + interactive FinOps cloud savings modeler.',
       theme: 'demo-theme-dark',
       accentColor: '#60A5FA',
@@ -370,7 +425,8 @@
       marketTag: '🇦🇪 DUBAI, UAE • AED',
       marketOption: 'UAE • AED',
       title: 'AURELIA ESTATES — DIFC Waterfront Real Estate',
-      url: 'https://aureliaestates.ae/difc',
+      subdomain: 'dubai.zenithlocalmedia.com',
+      url: 'https://dubai.zenithlocalmedia.com',
       footerNote: '10-Year UAE Golden Visa funnel + multi-currency AED/USD/EUR off-plan yield calculator.',
       theme: 'demo-theme-dark',
       accentColor: '#FCD34D',
@@ -425,7 +481,8 @@
       marketTag: '🇦🇺 SYDNEY, AU • AUD $',
       marketOption: 'Australia • AUD',
       title: 'HARBOUR SMILE — Private Cosmetic & Implant Dentistry',
-      url: 'https://harboursmile.com.au/implants',
+      subdomain: 'sydney.zenithlocalmedia.com',
+      url: 'https://sydney.zenithlocalmedia.com',
       footerNote: 'AHPRA-compliant clinical trust layout + HICAPS weekly payment planner.',
       theme: 'demo-theme-light',
       accentColor: '#0F766E',
@@ -477,7 +534,8 @@
       marketTag: '🇨🇦 TORONTO, CA • CAD $',
       marketOption: 'Canada • CAD',
       title: 'NORTHLINE BUILD — Custom Home Renovations',
-      url: 'https://northlinebuild.ca/laneway',
+      subdomain: 'toronto.zenithlocalmedia.com',
+      url: 'https://toronto.zenithlocalmedia.com',
       footerNote: 'Tarion design-build showcase + GTA laneway suite rental ROI estimator.',
       theme: 'demo-theme-dark',
       accentColor: '#7DD3FC',
@@ -535,7 +593,10 @@
     activeDemoMarketOption = cfg.marketOption;
     demoModalMarket.textContent = cfg.marketTag;
     demoModalTitle.textContent = cfg.title;
-    demoUrlPill.textContent = cfg.url;
+    demoUrlPill.textContent = cfg.subdomain;
+    if (demoOpenLiveLink) {
+      demoOpenLiveLink.setAttribute('href', cfg.url);
+    }
     demoFooterNote.textContent = cfg.footerNote;
 
     if (demoBrowserWindow) {
@@ -570,9 +631,22 @@
     document.body.classList.remove('modal-open');
   };
 
+  document.querySelectorAll('[data-external-demo]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  });
+
   document.querySelectorAll('[data-launch-demo]').forEach((el) => {
     el.addEventListener('click', () => {
       openDemoModal(el.getAttribute('data-launch-demo'));
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDemoModal(el.getAttribute('data-launch-demo'));
+      }
     });
   });
 
